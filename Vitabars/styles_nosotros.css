@@ -1,0 +1,552 @@
+/* styles_nosotros.css
+   Scoped, cleaned and minimal styles for the 'Sobre Nosotros' section.
+   This file only styles elements under `.about-section` so the header
+   and global layout are not affected.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap');
+
+:root {
+    /* color tokens */
+    --primary-color: #8bffff;
+    --dark-primary-color: #00b3b3;
+    --background-color: #f9f9f9;
+
+    /* local tokens used by the 'Nosotros' section */
+    --background: #f5f5f5;
+    --card-bg: #ffffff;
+    --text: #231c1c;
+    --muted: #6b6b6b;
+    --accent: #e59602;
+    --shadow-subtle: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+    /* layout tokens */
+    --container-max: 1100px;
+    --gutter: 20px;
+    --radius: 12px;
+}
+
+/* --- Local reset (scoped) ------------------------------------------------- */
+.about-section,
+.about-section * {
+    box-sizing: border-box;
+}
+
+/* --- Section wrapper ----------------------------------------------------- */
+.about-section {
+    background-color: var(--background);
+    padding: 60px 20px;
+
+}
+
+.about-section .about-content {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    color: var(--text);
+}
+
+.about-section .about-content h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.about-section .about-content .intro {
+    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-size: 17px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+}
+/* --- Grid layout (text + media) ----------------------------------------- */
+.about-section .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.about-section .about-text h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.about-section .about-text h3 {
+    font-size: 18px;
+    margin: 18px 0 8px;
+}
+
+.about-section .about-text p {
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.about-section .about-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 18px;
+    display: grid;
+    gap: 10px;
+}
+
+.about-section .about-text ul li {
+    padding-left: 28px;
+    position: relative;
+    color: var(--muted);
+}
+
+.about-section .about-text ul li:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.about-section .tagline {
+    text-align: center;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+/* --- Media / images (minimal look) ------------------------------------- */
+.about-section .about-media {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+.about-section .about-photo {
+    width: 100%;
+    max-width: 380px;
+    background: transparent;
+    /* minimal */
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-subtle);
+}
+
+.about-section .about-photo img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    /* show whole image without cropping */
+    background: var(--card-bg);
+    padding: 18px;
+    /* breathing room */
+}
+
+.about-section .about-photo figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* subtle hover and focus styles for the image blocks (scoped) */
+.about-section .about-photo.img-hover {
+    transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.about-section .about-photo.img-hover:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+.about-section .about-photo:focus-within {
+    outline: 3px solid rgba(229, 150, 2, 0.12);
+    border-radius: calc(var(--radius) + 1px);
+}
+
+/* --- Responsive --------------------------------------------------------- */
+@media (min-width: 900px) {
+    .about-section .about-grid {
+        grid-template-columns: 1fr 420px;
+    }
+
+    .about-section .about-content h1,
+    .about-section .about-content .intro {
+        text-align: left;
+    }
+}
+
+@media (max-width: 540px) {
+    .about-section {
+        padding: 40px 16px;
+    }
+
+    .about-section .about-content h1 {
+        font-size: 28px;
+    }
+
+    .about-section .about-photo img {
+        height: 200px;
+        padding: 12px;
+    }
+
+    .about-section .about-content .intro {
+        font-size: 15px;
+    }
+}
+
+/* helpers */
+.about-section .container {
+    padding: 6px;
+}
+
+/* end of file */
+
+/* Botón de WhatsApp (no tocado) */
+.whatsapp-button {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #20e23a;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    font-size: 30px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    background-color: #009207;
+    transform: scale(1.1);
+}
+
+/* Reset básico */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #8bffff;
+    /* Color turquesa */
+    --dark-primary-color: #00b3b3;
+    /* Color más oscuro */
+    --background-color: #f9f9f9;
+    /* Fondo gris claro */
+    --text-color: #333;
+    /* Color del texto */
+    --light-text-color: #666;
+    /* Color para texto más claro */
+    --white: #fff;
+    /* Color blanco */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    /* Color de sombra */
+}
+
+/* Estilos globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+}
+
+
+/*Menu de nav a la derecha. Logo y texto a la izquierda. documentar que hace cada linea con un comentario*/
+header {
+    display: flex;
+    /*Hace que los elementos dentro del header se alineen en una fila*/
+    justify-content: space-between;
+    /*espacio entre los elementos del header*/
+    align-items: center;
+    /*Alinea los elementos verticalmente en el centro*/
+    padding: 10px 20px;
+    /*Espacio interno del header*/
+    background-color: #ffffff;
+    /*Color de fondo del header*/
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /*Sombra debajo del header*/
+    position: fixed;
+    /*Hace que el header se quede fijo en la parte superior al hacer scroll*/
+    width: 100%;
+    /*Hace que el header ocupe todo el ancho de la pantalla*/
+    top: 0;
+    /*Posiciona el header en la parte superior*/
+    z-index: 1000;
+    /*Asegura que el header esté por encima de otros elementos*/
+}
+
+.logo-container {
+    display: flex;
+    /*Hace que los elementos dentro del logo-container se alineen en una fila*/
+    align-items: center;
+    /*Alinea los elementos verticalmente en el centro*/
+    text-decoration: none;
+    /*Quita el subrayado del enlace*/
+    color: #333333;
+    /*Color del texto*/
+}
+
+.logo {
+    height: 50px;
+    /*Altura del logo*/
+    margin-right: 10px;
+    /*Espacio entre el logo y el texto*/
+}
+
+.site-name {
+    font-size: 35px;
+    /*Tamaño del texto del nombre del sitio*/
+    color: #231c1c;
+    /*Tamaño y color del texto del nombre del sitio*/
+    font-weight: bold;
+    /*Hace que el texto sea negrita*/
+    position: relative;
+    /*Permite posicionar el texto*/
+    top: -13px;
+    /*Mueve el texto un poco hacia arriba*/
+}
+
+/*quiero que a tenga un tamaño mas grande y que este un poquito mas arriva*/
+a {
+    text-decoration: none;
+    /*Quita el subrayado del enlace*/
+    font-weight: bold;
+    /*Hace que el texto sea negrita*/
+}
+
+/*Estilos para la navegación*/
+nav ul {
+    list-style: none;
+    /*Quita los puntos de la lista*/
+    display: flex;
+    /*Hace que los elementos de la lista se alineen en una fila*/
+    margin: 0;
+    /*Quita el margen de la lista*/
+    padding: 0;
+    /*Quita el padding de la lista*/
+    position: relative;
+    /*Permite posicionar los elementos dentro del nav ul*/
+    left: -35px;
+    /*Mueve el nav ul un poco hacia la izquierda*/
+
+}
+
+nav ul li {
+    margin-left: 20px;
+    /*Espacio entre los elementos de la lista*/
+}
+
+nav ul li a {
+    color: #333333;
+    /*Color del texto de los enlaces*/
+    font-size: 18px;
+    /*Tamaño del texto de los enlaces*/
+    transition: color 0.3s;
+    /*Transición suave al cambiar el color*/
+}
+
+nav ul li a:hover {
+    color: #e59602;
+    /*Color del texto al pasar el ratón por encima*/
+}
+
+/* Small reset to avoid unexpected spacing inside this file */
+.about-section,
+.about-section * {
+    box-sizing: border-box;
+}
+
+.about-section {
+    background-color: var(--background);
+    padding: 60px 20px;
+}
+
+.about-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-content h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.about-content .intro {
+    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-size: 18px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.about-text h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    color: var(--text-color);
+}
+
+.about-text h3 {
+    font-size: 18px;
+    margin: 18px 0 8px;
+    color: var(--text-color);
+}
+
+.about-text p {
+    color: var(--text-color);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.about-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 18px;
+    display: grid;
+    gap: 10px;
+}
+
+.about-text ul li {
+    padding-left: 28px;
+    position: relative;
+    color: var(--muted);
+}
+
+.about-text ul li:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.tagline {
+    text-align: center;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+/* Media column: minimalistic image design */
+.about-media {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+.about-photo {
+    width: 100%;
+    max-width: 380px;
+    background: transparent;
+    /* keep minimal look */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    /* subtle frame */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    /* very subtle */
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    /* show whole image without cropping */
+    background: var(--card-bg);
+    padding: 18px;
+    /* breathing room around image */
+}
+
+.about-photo figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    background: transparent;
+}
+
+/* Desktop layout: text + media column */
+@media (min-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr 420px;
+    }
+
+    .about-content h1,
+    .about-content .intro {
+        text-align: left;
+    }
+}
+
+@media (max-width: 540px) {
+    .about-section {
+        padding: 40px 16px;
+    }
+
+    .about-photo img {
+        height: 200px;
+        padding: 12px;
+    }
+
+    .about-content h1 {
+        font-size: 28px;
+    }
+}
+
+/* small helpers */
+.about-section .container {
+    padding: 6px;
+}
+
+
+
+
+/* Botón de WhatsApp */
+.whatsapp-button {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #20e23a;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    font-size: 30px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    background-color: #009207;
+    transform: scale(1.1);
+}

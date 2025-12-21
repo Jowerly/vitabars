@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles_nosotros.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Ajuste local para compensar header fijo: solo en esta página -->
+    <style>
+        :root { --site-header-height: 72px; }
+        /* Aplica un margen de scroll para anclas y un padding superior visible */
+        #about { scroll-margin-top: var(--site-header-height); }
+        .about-section { padding-top: calc(var(--site-header-height) + 18px); }
+        /* Si tu header real es diferente, ajusta --site-header-height aquí */
+    </style>
+</head>
+<body>
+    <!--REALIZAR LA PAGINA, La pagina tiene que estar inspirada en la pagina web de "https://pumacafe.pe/"-->
+    <header id="header">
+        <!--Que la imagen logo.jpg y la letra funcione como uno y tambien como boton para regresar al inicio, a lado tiene que estar el nombre "Vitabars"-->
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="/imagenes/logo.png" alt="Vitabars Logo" class="logo">
+                <span class="site-name">Vitabars</span>
+            </a>
+        </div>
+        <!--Agregar un menu de navegacion con las siguientes opciones: Inicio, Productos, Sobre Nosotros, Contacto-->
+        <nav class="navigation-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="about" class="about-section">
+            <div class="container about-content">
+                <h1>Sobre Vita Bars</h1>
+                <p class="intro">Vita Bars es una marca creada por madre e hija desde la consciencia y el corazón. Con 18 años de experiencia e investigación aplicada en la cocina, elaboramos barras como "Alimento hecho Barra" para acompañarte en tu vida diaria con energía natural y beneficios reales para tu bienestar.</p>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Misión</h2>
+                        <p><strong>Enunciado corto:</strong> Acompañar tu vida diaria con barras “raw” nutritivas y deliciosas, que apoyan los procesos naturales de detoxificación y te brindan energía saludable, elaboradas con consciencia, calidad y corazón.</p>
+                        <p><strong>Enunciado largo:</strong> En Vita Bars elaboramos “Alimento hecho Barra” para quienes buscan energía real y bienestar: nuestras barras raw preservan nutrientes y enzimas, usan superalimentos de cultivo ecológico, y combinan nueces y semillas para aportar proteína y fibra de alta biodisponibilidad. Nacimos de la experiencia y la pasión de madre e hija, y trabajamos desde la consciencia y el corazón para apoyar procesos naturales de detoxificación y motivarte a vivir con energía natural y salud.</p>
+
+                        <h2>Visión</h2>
+                        <p><strong>Enunciado corto:</strong> Ser referentes en Latinoamérica de snacks nutritivos y sostenibles, que conecten a las personas con la nutrición natural y la vida en la naturaleza.</p>
+                        <p><strong>Enunciado largo:</strong> Queremos que Vita Bars sea una marca reconocida por transformar la forma de alimentarse: inspirar hábitos saludables mediante productos honestos, elaborados con ingredientes ecológicos y procesos que respetan la naturaleza; creciendo como una comunidad que prioriza salud, sabor y sostenibilidad, y llevando nuestras barras a hogares, comercios y proyectos conscientes a nivel regional.</p>
+
+                        <h3>¿Qué hace a Vita Bars especial?</h3>
+                        <ul>
+                            <li><strong>Barras "Raw":</strong> mantenemos los nutrientes y enzimas de cada ingrediente intactos.</li>
+                            <li><strong>Superalimentos de calidad:</strong> elaboradas a base de ingredientes naturales como cacao y maca.</li>
+                            <li><strong>Cultivo ecológico/orgánico:</strong> privilegiamos ingredientes de cultivo responsable.</li>
+                            <li><strong>Proteína y fibra:</strong> combinación de nueces y semillas para alta biodisponibilidad.</li>
+                            <li><strong>Dulce natural:</strong> usamos dátiles y especias para un dulzor ligero y nutritivo.</li>
+                        </ul>
+
+                        <h3>Compromiso con la salud</h3>
+                        <p>Buscamos apoyar los procesos naturales de detoxificación en tu cuerpo y motivarte a vivir con energía natural y salud. Nuestra práctica combina tradición, ciencia y experiencia profesional para ofrecer productos que nutren y reconectan con la vida en la naturaleza.</p>
+
+                        <p class="tagline"><strong>Lema:</strong> "Alimento hecho Barra" — Energía natural, hecha con corazón.</p>
+                    </div>
+
+                    <aside class="about-media" aria-label="Fotos Vita Bars">
+                        <figure class="about-photo">
+                            <img src="imagenes/mama_hija.png" alt="Equipo Vita Bars - Madre e Hija">
+                            <figcaption>Madre & Hija — alma de la marca</figcaption>
+                        </figure>
+
+                        <figure class="about-photo">
+                            <img src="imagenes/nuestro_equipo.png" alt="Proceso artesanal de elaboración">
+                            <figcaption>Proceso artesanal y materias primas</figcaption>
+                        </figure>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!--PIE DE PAGINA-->
+    <footer>
+        <!-- Botón Flotante de WhatsApp -->
+        <a href="https://api.whatsapp.com/send?phone=947227596" class="whatsapp-button" target="_blank" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </footer>
+    
+    <script src="script_nosotros.js"></script>
+
+</body>
+</html>

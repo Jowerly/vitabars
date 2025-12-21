@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="icon" href="./imagenes/logo.png" type="image/jpg" />
+    <title>vitabars</title>
+  </head>
+  <body>
+    <!--REALIZAR LA PAGINA, La pagina tiene que estar inspirada en la pagina web de "https://pumacafe.pe/"-->
+    <header id="header">
+      <!--Que la imagen logo.jpg y la letra funcione como uno y tambien como boton para regresar al inicio, a lado tiene que estar el nombre "Vitabars"-->
+      <div class="logo-container">
+        <a href="#">
+          <img src="./imagenes/logo.png" alt="Vitabars Logo" class="logo" />
+          <span class="site-name">Vitabars</span>
+        </a>
+      </div>
+      <button class="abrir-menu" id="abrir"><i class="bi bi-list"></i></button>
+  
+      <!--Agregar un menu de navegacion con las siguientes opciones: Inicio, Productos, Sobre Nosotros, Contacto-->
+      <nav class="navigation-menu" id="nav">
+        <button class="cerrar-menu" id="cerrar"><i class="bi bi-x-lg"></i></button>
+          <ul class="list-menu">
+          <li><a class="menu-link" href="#">Inicio</a></li>
+          <li><a class="menu-link" href="#productos">Productos</a></li>
+          <li><a class="menu-link" href="sobre-nosotros.html">Sobre Nosotros</a></li>
+          <li>
+            <a class="menu-link" onclick="window.location.href='https://wa.me/51947227596?text=Hola%20quiero%20mas%20informacion ';">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <!--Añadir una sección donde se ponga una imagen de fondo y Un titulo que diga vienbenido a vitavar y debajo un slogan y debajo un boton que diga pedir -->
+    <section
+      class="hero-section">
+      <div class="hero-content">
+        <h1>Bienvenido a Vitabars</h1>
+        <p>Tu salud, nuestra prioridad</p>
+        <a href="#productos" class="order-button">Pedir</a>
+      </div>
+      <button
+        class="btn-whatsapp"
+        onclick="window.location.href='https://wa.me/51947227596?text=Hola%20quiero%20mas%20informacion ';"
+      >
+        <i class="bx bxl-whatsapp" style="color: #ffffff"></i>
+      </button>
+    </section>
+
+    <!--SECCION DE PRODUCTOS-->
+
+    <section id="productos">
+      <h2>Nuestros Productos Destacados</h2>
+      <div class="productos-grid">
+        <div class="card">
+          <img
+            src="./imagenes/saldemaras_y_chocolate.png"
+            alt="Sal de Maras y Chocolate"
+            class="card-image"
+          />
+          <h2>Sal de Maras y Chocolate</h2>
+          <p>Barra Proteica VITA BARS Plant-Based</p>
+          <p>S/. descubrir</p>
+          <a href="https://wa.me/p/32629982706645020/51947227596?text=Hola%20Deseo%20ordenar%20Barra%20Proteica%20Planta%20-%20Based%20(Sal%20de%20Maras%20&%20Chocolate)" target="_blank"  class="btn">Comprar</a>
+        </div>
+
+        <div class="card">
+          <img
+            src="./imagenes/menta_y_chocolate.png"
+            alt="Sal de Maras y Chocolate"
+            class="card-image"
+          />
+          <h2>Sabor Menta y Chocolate</h2>
+          <p>Barra Proteica VITA BARS ISO WHEY</p>
+          <p>S/13.50</p>
+          <a href="#contacto" class="btn">Comprar</a>
+        </div>
+
+        <div class="card">
+          <img
+            src="./imagenes/maca_lucuma_y_cacao.png"
+            alt="Sal de Maras y Chocolate"
+            class="card-image"
+          />
+          <h2>Sabor a Maca, Lucuma y Cacao</h2>
+          <p>Barra Nutricional VITA BARS Mix</p>
+          <p>S/12.50</p>
+          <a href="#contacto" class="btn">Comprar</a>
+        </div>
+
+        <div class="card">
+          <img
+            src="./imagenes/lucuma_y_mani.png"
+            alt="Sal de Maras y Chocolate"
+            class="card-image"
+          />
+          <h2>Lucuma y Mani</h2>
+          <p>Barra Mini Proteica VITA BARS ISO WHEY</p>
+          <p>S/8.50</p>
+          <a href="#contacto" class="btn">Comprar</a>
+        </div>
+
+        <div class="card">
+          <img
+            src="./imagenes/cacao_y_cashew.png"
+            alt="Sal de Maras y Chocolate"
+            class="card-image"
+          />
+          <h2>Cacao y Cashew</h2>
+          <p>Barra Proteica VITA BARS Plant-Based</p>
+          <p>S/13.50</p>
+          <a href="#contacto" class="btn">Comprar</a>
+        </div>
+
+        <div class="card">
+          <img
+            src="./imagenes/lucuma_y_mani_73gr.png"
+            alt="Sal de Maras y Chocolate"
+            class="card-image"
+          />
+          <h2>Lucuma y Mani</h2>
+          <p>Barra Proteica VITA BARS ISO WHEY</p>
+          <p>S/13.50</p>
+          <a href="#contacto" class="btn">Comprar</a>
+        </div>
+      </div>
+    </section>
+
+    <!--PIE DE PAGINA-->
+    <footer class="footer-altomayo">
+      <div class="footer-content">
+        <div class="footer-col footer-brand">
+          <img
+            src="./imagenes/logo.png"
+            alt="Altomayo Logo"
+            class="footer-logo"
+          />
+          <div class="footer-brand-text">El sabor natural de la proteina</div>
+          <div class="footer-social">
+            <a
+              href="https://www.facebook.com/share/16rpNTjWSR/"
+              aria-label="Facebook"
+              ><i class="icon-facebook"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/vitabars.pe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              aria-label="Instagram"
+              ><i class="icon-instagram"></i
+            ></a>
+            <a
+              href="https://www.tiktok.com/@vitabars.pe?_r=1&_t=ZS-922JwpEJ4wH"
+              aria-label="TikTok"
+              ><i class="icon-tiktok"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explorar</h4>
+          <ul>
+            <li>Somos Vitabars</li>
+            <li>Tu negocio con Vitabars</li>
+            <li>Recetas</li>
+            <li>Blog</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Links</h4>
+          <ul>
+            <li> Políticas de Privacidad</li>
+            <li> Políticas de Cookies</li>
+            <li>
+               Políticas de Protección de Datos
+            </li>
+            <li> Manual de Derechos</li>
+            <li> Libro de Reclamaciones</li>
+          </ul>
+        </div>
+        <a
+          href="https://wa.me/51947227596?text=Hola%20quiero%20mas%20informacion "
+          class="whatsapp-button"
+          target="_blank"
+          aria-label="WhatsApp"
+        >
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
