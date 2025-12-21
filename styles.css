@@ -1,0 +1,713 @@
+/* Reset básico */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #8bffff;
+    /* Color turquesa */
+    --dark-primary-color: #00b3b3;
+    /* Color más oscuro */
+    --background-color: #f9f9f9;
+    /* Fondo gris claro */
+    --text-color: #333;
+    /* Color del texto */
+    --light-text-color: #666;
+    /* Color para texto más claro */
+    --white: #fff;
+    /* Color blanco */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    /* Color de sombra */
+}
+
+/* Estilos globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+}
+
+
+/*Menu de nav a la derecha. Logo y texto a la izquierda. documentar que hace cada linea con un comentario*/
+#header {
+    display: flex;
+    /*Hace que los elementos dentro del header se alineen en una fila*/
+    justify-content: space-between;
+    /*espacio entre los elementos del header*/
+    align-items: center;
+    /*Alinea los elementos verticalmente en el centro*/
+    padding: 10px 20px;
+    /*Espacio interno del header*/
+    background-color: #ffffff;
+    /*Color de fondo del header*/
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /*Sombra debajo del header*/
+    position: fixed;
+    /*Hace que el header se quede fijo en la parte superior al hacer scroll*/
+    width: 100%;
+    /*Hace que el header ocupe todo el ancho de la pantalla*/
+    top: 0;
+    /*Posiciona el header en la parte superior*/
+    z-index: 1000;
+    border-bottom: 1px solid gray;
+    /*Asegura que el header esté por encima de otros elementos*/
+}
+
+.logo-container {
+    display: flex;
+    /*Hace que los elementos dentro del logo-container se alineen en una fila*/
+    align-items: center;
+    /*Alinea los elementos verticalmente en el centro*/
+    text-decoration: none;
+    /*Quita el subrayado del enlace*/
+    color: #333333;
+    /*Color del texto*/
+}
+
+.logo {
+    height: 50px;
+    /*Altura del logo*/
+    margin-right: 10px;
+    /*Espacio entre el logo y el texto*/
+}
+
+.site-name {
+    font-size: 35px;
+    /*Tamaño del texto del nombre del sitio*/
+    color: #231c1c;
+    /*Tamaño y color del texto del nombre del sitio*/
+    font-weight: bold;
+    /*Hace que el texto sea negrita*/
+    position: relative;
+    /*Permite posicionar el texto*/
+    top: -13px;
+    /*Mueve el texto un poco hacia arriba*/
+}
+
+/*quiero que a tenga un tamaño mas grande y que este un poquito mas arriva*/
+a {
+    text-decoration: none;
+    /*Quita el subrayado del enlace*/
+    font-weight: bold;
+    /*Hace que el texto sea negrita*/
+}
+
+/*Estilos para la navegación*/
+.list-menu {
+    display: flex;
+    /* justify-content: space-between; SEPARARÁ los elementos si hay un ancho/alto definido */
+    justify-content: space-between; 
+    align-items: center;
+    
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%; /* Importante para que justify-content tenga espacio que repartir */
+    gap: 20px;
+
+}
+
+
+.menu-link{
+    color: #333333;
+    /*Color del texto de los enlaces*/
+    font-size: 18px;
+    /*Tamaño del texto de los enlaces*/
+    transition: color 0.3s;
+    /*Transición suave al cambiar el color*/
+}
+
+.menu-link:hover {
+    color: #e59602;
+    border-bottom: 2px solid #e59602;
+    /*Color del texto al pasar el ratón por encima*/
+}
+.abrir-menu,
+.cerrar-menu {
+    display: none;
+}
+@media screen and (max-width: 480px) {
+    .abrir-menu,
+    .cerrar-menu {
+        display: block;
+        position: fixed;
+        top: 20px;
+        right: 20px;       
+        z-index: 3000; /* Asegura que la X esté por encima del panel negro */
+        border: 0;
+        background: transparent;
+        font-size: 2rem; /* Tamaño del icono (ajusta según prefieras) */
+        cursor: pointer;
+    }
+    #header:has(.navigation-menu.visible) .abrir-menu {
+        display: none;
+    }
+
+    #header:has(.navigation-menu.visible) .cerrar-menu {
+        display: block;
+    }
+    .abrir-menu {
+        color: #1c1c1c;
+    }
+
+    .cerrar-menu {
+        color: #ececec;
+        align-self: flex-end; /* Alinea el botón cerrar a la derecha */
+    }
+
+    .navigation-menu {
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        
+        /* 1. Cambiamos a fixed y aseguramos el ancho deseado */
+        position: fixed; 
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 48%; /* Ajusta este % según qué tan ancho quieras el cuadro */
+        
+        background-color: #1c1c1c;
+        padding: 2rem 0; /* 2. Eliminamos padding lateral para que la lista toque los bordes */
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .60);
+        z-index: 2000;
+        color: #fff;
+    }
+
+    .navigation-menu.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .list-menu {
+        display: flex;
+        flex-direction: column;
+        width: 100%;       /* 3. Ahora sí toma el 100% del panel */
+        padding: 0;        /* Eliminamos padding de lista por defecto */
+        /* 4. Aquí defines el pequeño GAP entre elementos */
+        list-style: none;
+        margin-top: 15px;
+    }
+
+    .list-menu li {
+        width: 100%;
+        margin-top: 15px;       /* Asegura que el item ocupe todo el ancho */
+    }
+
+    .menu-link {
+        display: block;    /* 5. Hace que todo el ancho sea clicable */
+        width: 100%;
+        color: #ffffff;
+        padding: 1rem 2rem; /* Espaciado interno para el texto */
+        text-align: left;   /* Alineación a la izquierda */
+        font-size: 1.1rem;
+        transition: background 0.2s;
+        text-align: center;
+        height: 60px;
+    }
+
+    /* Efecto visual al pasar el mouse o tocar */
+    .list-menu a:hover {
+        background-color: #333; 
+        text-decoration: none;
+    }
+}
+/*Estilos para la sección principal*/
+.hero-section {
+    height: 400px;
+    /*Altura de la sección*/
+    background-size: cover;
+    background-image: url('Vitabars/imagenes/fondo.png');
+    /*Hace que la imagen de fondo cubra toda la sección*/
+    background-position: center;
+    /*Centra la imagen de fondo*/
+    display: flex;
+    /*Hace que los elementos dentro de la sección se alineen en una fila*/
+    justify-content: center;
+    /*Centra los elementos horizontalmente*/
+    align-items: center;
+    /*Centra los elementos verticalmente*/
+    color: #ffffff;
+    /*Color del texto*/
+    text-align: center;
+    /*Centra el texto*/
+}
+
+/*sección principal detras de barra de navegación y Sección principal llenada completamente con la foto de fondo*/
+.hero-section {
+    height: 100vh;
+    /*Altura de la sección igual a la altura de la ventana del navegador*/
+    background-size: cover;
+    /*Hace que la imagen de fondo cubra toda la sección*/
+    background-position: center;
+    /*Centra la imagen de fondo*/
+    position: relative;
+    /*Permite posicionar los elementos dentro de la sección*/
+    display: flex;
+    /*Hace que los elementos dentro de la sección se alineen en una fila*/
+    justify-content: center;
+    /*Centra los elementos horizontalmente*/
+    align-items: center;
+    /*Centra los elementos verticalmente*/
+    color: #FFFFFF;
+    /*Color del texto*/
+    text-align: center;
+    /*Centra el texto*/
+}
+
+.hero-content {
+    background: rgba(0, 0, 0, 0.5);
+    /*Fondo semitransparente para mejorar la legibilidad del texto*/
+    padding: 20px;
+    /*Espacio interno del contenido*/
+    border-radius: 10px;
+    /*Bordes redondeados*/
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    /*Tamaño del título*/
+    margin-bottom: 10px;
+    /*Espacio debajo del título*/
+}
+
+.hero-content p {
+    font-size: 24px;
+    /*Tamaño del párrafo*/
+    margin-bottom: 20px;
+    /*Espacio debajo del párrafo*/
+}
+
+.order-button {
+    display: inline-block;
+    /*Hace que el botón se comporte como un elemento en línea pero permite establecer ancho y alto*/
+    padding: 10px 20px;
+    /*Espacio interno del botón*/
+    background-color: #e59602;
+    /*Color de fondo del botón*/
+    color: #ffffff;
+    /*Color del texto del botón*/
+    font-size: 20px;
+    /*Tamaño del texto del botón*/
+    border: none;
+    /*Quita el borde del botón*/
+    border-radius: 5px;
+    /*Bordes redondeados del botón*/
+    text-decoration: none;
+    /*Quita el subrayado del enlace*/
+    transition: background-color 0.3s;
+    /*Transición suave al cambiar el color de fondo*/
+}
+
+.order-button:hover {
+    background-color: #cc7a00;
+    /*Color de fondo del botón al pasar el ratón por encima*/
+}
+
+
+
+/* ESTILO DE SECCION DE PRODUCTOS */
+#productos {
+    padding: 50px 20px;
+    /* Espaciado interno */
+    background-color: #f5f5f5;
+    /* Color de fondo */
+    text-align: center;
+    /* Centrar el texto */
+    width: 100%;
+}
+
+#productos h2 {
+    font-size: 36px;
+    /* Tamaño del título */
+    margin-bottom: 40px;
+    /* Espacio debajo del título */
+    color: #333;
+    /* Color del título */
+}
+
+/* Grid de productos */
+.productos-grid {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-evenly; /* Distribuye el espacio sobrante equitativamente */
+    gap: 24px; /* Espacio fijo entre las filas y columnas */
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* Estilo de las tarjetas */
+.card {
+    background-color: #fff;
+    /* fondo blanco */
+    border-radius: 15px;
+    /* bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.30);
+    /* sombra ligera negra */
+    padding: 20px;
+    /* espaciado interno */
+    width: 100%;
+    /* ocupar el ancho de la celda del grid */
+    max-width: 480px;
+    /* ancho máximo por tarjeta */
+    text-align: center;
+    /* centrar texto */
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* transición suave */
+    margin: 0;
+    flex-grow: 1; /* Permite que la tarjeta crezca para llenar el espacio */
+    flex-shrink: 1; /* Permite que la tarjeta se encoja si es necesario */
+    /* flex-basis: auto; o eliminar la propiedad */
+}
+
+.card-image {
+    width: 100%;
+    /* ancho completo */
+    height: auto;
+    /* altura automática */
+    border-radius: 10px;
+    /* bordes redondeados */
+    margin-bottom: 15px;
+    /* espacio debajo de la imagen */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: var(--text-color);
+}
+
+.card p {
+    font-size: 16px;
+    color: var(--light-text-color);
+    line-height: 1.5;
+}
+
+/* Botones en la sección de servicios */
+.card .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(255, 176, 17);
+    /* Color turquesa más suave */
+    text-decoration: none;
+    border-radius: 35px;
+    border: 2px solid rgb(255, 176, 17);
+    /* Color más oscuro más suave */
+    transition: background-color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    /* Agregar borde a la transición */
+}
+
+.card .btn:hover {
+    background-color: rgb(230, 158, 14);
+    /* Color más oscuro más suave */
+    transform: scale(1.05);
+    border-color: rgba(240, 169, 17, 0.7);
+    /* Cambiar el color del borde al hacer hover a un tono más suave */
+}
+
+/* Responsividad: 3 columnas -> 2 columnas -> 1 columna */
+@media (max-width: 900px) {
+    .productos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 540px) {
+    .productos-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+
+/*PIE DE PAGINA*/
+
+/* Este es un ejemplo para que se vea similar al footer de TARRAGO */
+/* PIE DE PAGINA */
+.social{
+  display: flex;
+  gap: 8px;
+  margin: 20px auto;
+  position: relative;
+  justify-content: center;
+}
+.social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 4px;
+  border-radius: 4px;
+  width: 50px;
+  height: 50px;
+  color: #000;
+  font-size: 1.2em;
+  margin-right: 0;
+  transition: background 0.2s, color 0.2s;
+  border: 2px solid black;
+}
+.footer-social {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  font-size: 1.2em;
+  margin-right: 0;
+  transition: background 0.2s, color 0.2s;
+}
+.footer-social a:hover {
+  background: #a4844a;
+  color: #fff;
+  border-color: #a4844a;
+}
+
+.footer-altomayo {
+  background: #131a20;
+  color: #fff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  padding: 0;
+  width: 100%;
+  margin-top: 100px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 16px 20px 16px;
+}
+
+.footer-col {
+  flex: 1 1 220px;
+  min-width: 210px;
+}
+
+.footer-brand {
+  flex: 1 1 200px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  width: 65px;
+  margin-bottom: 12px;
+}
+
+.footer-brand-text {
+  margin-bottom: 18px;
+  font-size: 1em;
+}
+
+/* Social Icons (Font Awesome or custom SVG) */
+.icon-facebook:before { content: '\f09a'; font-family: "FontAwesome"; }
+.icon-instagram:before { content: '\f16d'; font-family: "FontAwesome"; }
+.icon-tiktok:before { content: '\e07b'; font-family: "FontAwesome"; }
+.icon-youtube:before { content: '\f167'; font-family: "FontAwesome"; }
+.icon-mail:before { content: '\f1d8'; font-family: "FontAwesome"; }
+
+/* Coffee Icon for list items (use your own SVG or Unicode coffee bean) */
+.icon-coffee:before {
+  content: '☕';
+  color: #a4844a;
+  font-size: 1em;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* List styles */
+.footer-col h4 {
+  font-size: 1.25em;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-col ul li {
+  margin-bottom: 10px;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+}
+
+.footer-subscribe-text {
+  margin-bottom: 10px;
+  font-size: 0.96em;
+}
+
+.footer-subscribe-form {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 320px;
+  margin-top: 6px;
+}
+.footer-subscribe-form input[type="email"] {
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+  width: 200px;
+  font-size: 1em;
+  color: #222;
+}
+.footer-subscribe-form button {
+  background: #a4844a;
+  color: #fff;
+  border: none;
+  padding: 0 18px;
+  font-size: 1.2em;
+  height: 38px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+.footer-subscribe-form button:hover {
+  background: #c6a25a;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  border-top: 1px solid #38404a;
+  margin-top: 20px;
+  padding: 15px 16px 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1em;
+  color: #d6d6d6;
+}
+.footer-dev a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .footer-content {
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .footer-col {
+    min-width: 200px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+.texto1 {
+  font-size: 20px;
+  line-height: 1.5em;
+  width: 95%;
+  margin: 20px auto;
+}
+.pa1 {
+    opacity: 0.80;
+}
+.titulo2 {
+    font-size: 36px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;    width: 100%;
+    text-align: left;
+  }
+  .sub1 {
+    font-weight: 600;
+    color: #000;
+    opacity: 1.0;
+    margin: 20px auto 20px;
+  }
+.titulo3{
+  font-size: 36px;
+}
+.T1 {
+  font-size: 46px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin: 30px auto 30px;
+  line-height: 1.2em;
+}
+.imagen1 {
+  width: 100%;
+  margin-top: 20px;
+}
+.imagen1 > img {
+  object-fit: contain;
+  width: 100%;
+}
+.ul1 {
+  margin: 10px 45px 15px ;
+}
+
+
+
+
+
+
+/* Botón de WhatsApp */
+.whatsapp-button {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #20e23a;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    font-size: 30px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    background-color: #009207;
+    transform: scale(1.1);
+}
