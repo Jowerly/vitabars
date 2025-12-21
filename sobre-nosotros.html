@@ -18,23 +18,28 @@
 </head>
 <body>
     <!--REALIZAR LA PAGINA, La pagina tiene que estar inspirada en la pagina web de "https://pumacafe.pe/"-->
-    <header id="header">
-        <!--Que la imagen logo.jpg y la letra funcione como uno y tambien como boton para regresar al inicio, a lado tiene que estar el nombre "Vitabars"-->
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="/imagenes/logo.png" alt="Vitabars Logo" class="logo">
-                <span class="site-name">Vitabars</span>
-            </a>
-        </div>
-        <!--Agregar un menu de navegacion con las siguientes opciones: Inicio, Productos, Sobre Nosotros, Contacto-->
-        <nav class="navigation-menu">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="#productos">Productos</a></li>
-                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
+      <header id="header">
+      <!--Que la imagen logo.jpg y la letra funcione como uno y tambien como boton para regresar al inicio, a lado tiene que estar el nombre "Vitabars"-->
+      <div class="logo-container">
+        <a href="#">
+          <img src="Vitabars/imagenes/logo.png" alt="Vitabars Logo" class="logo" />
+          <span class="site-name">Vitabars</span>
+        </a>
+      </div>
+      <button class="abrir-menu" id="abrir"><i class="bi bi-list"></i></button>
+  
+      <!--Agregar un menu de navegacion con las siguientes opciones: Inicio, Productos, Sobre Nosotros, Contacto-->
+      <nav class="navigation-menu" id="nav">
+        <button class="cerrar-menu" id="cerrar"><i class="bi bi-x-lg"></i></button>
+          <ul class="list-menu">
+          <li><a class="menu-link" href="#">Inicio</a></li>
+          <li><a class="menu-link" href="#productos">Productos</a></li>
+          <li><a class="menu-link" href="sobre-nosotros.html">Sobre Nosotros</a></li>
+          <li>
+            <a class="menu-link" onclick="window.location.href='https://wa.me/51947227596?text=Hola%20quiero%20mas%20informacion ';">Contacto</a>
+          </li>
+        </ul>
+      </nav>
     </header>
     <main>
         <section id="about" class="about-section">
@@ -69,12 +74,12 @@
 
                     <aside class="about-media" aria-label="Fotos Vita Bars">
                         <figure class="about-photo">
-                            <img src="imagenes/mama_hija.png" alt="Equipo Vita Bars - Madre e Hija">
+                            <img src="/Vitabars/imagenes/mama_hija.png" alt="Equipo Vita Bars - Madre e Hija">
                             <figcaption>Madre & Hija — alma de la marca</figcaption>
                         </figure>
 
                         <figure class="about-photo">
-                            <img src="imagenes/nuestro_equipo.png" alt="Proceso artesanal de elaboración">
+                            <img src="Vitabars/imagenes/nuestro_equipo.png" alt="Proceso artesanal de elaboración">
                             <figcaption>Proceso artesanal y materias primas</figcaption>
                         </figure>
                     </aside>

@@ -265,7 +265,7 @@ body {
 
 
 /*Menu de nav a la derecha. Logo y texto a la izquierda. documentar que hace cada linea con un comentario*/
-header {
+#header {
     display: flex;
     /*Hace que los elementos dentro del header se alineen en una fila*/
     justify-content: space-between;
@@ -285,6 +285,7 @@ header {
     top: 0;
     /*Posiciona el header en la parte superior*/
     z-index: 1000;
+    border-bottom: 1px solid gray;
     /*Asegura que el header esté por encima de otros elementos*/
 }
 
@@ -328,28 +329,22 @@ a {
 }
 
 /*Estilos para la navegación*/
-nav ul {
-    list-style: none;
-    /*Quita los puntos de la lista*/
+.list-menu {
     display: flex;
-    /*Hace que los elementos de la lista se alineen en una fila*/
+    /* justify-content: space-between; SEPARARÁ los elementos si hay un ancho/alto definido */
+    justify-content: space-between; 
+    align-items: center;
+    
+    list-style: none;
     margin: 0;
-    /*Quita el margen de la lista*/
     padding: 0;
-    /*Quita el padding de la lista*/
-    position: relative;
-    /*Permite posicionar los elementos dentro del nav ul*/
-    left: -35px;
-    /*Mueve el nav ul un poco hacia la izquierda*/
+    width: 100%; /* Importante para que justify-content tenga espacio que repartir */
+    gap: 20px;
 
 }
 
-nav ul li {
-    margin-left: 20px;
-    /*Espacio entre los elementos de la lista*/
-}
 
-nav ul li a {
+.menu-link{
     color: #333333;
     /*Color del texto de los enlaces*/
     font-size: 18px;
@@ -358,11 +353,102 @@ nav ul li a {
     /*Transición suave al cambiar el color*/
 }
 
-nav ul li a:hover {
+.menu-link:hover {
     color: #e59602;
+    border-bottom: 2px solid #e59602;
     /*Color del texto al pasar el ratón por encima*/
 }
+.abrir-menu,
+.cerrar-menu {
+    display: none;
+}
+@media screen and (max-width: 480px) {
+    .abrir-menu,
+    .cerrar-menu {
+        display: block;
+        position: fixed;
+        top: 20px;
+        right: 20px;       
+        z-index: 3000; /* Asegura que la X esté por encima del panel negro */
+        border: 0;
+        background: transparent;
+        font-size: 2rem; /* Tamaño del icono (ajusta según prefieras) */
+        cursor: pointer;
+    }
+    #header:has(.navigation-menu.visible) .abrir-menu {
+        display: none;
+    }
 
+    #header:has(.navigation-menu.visible) .cerrar-menu {
+        display: block;
+    }
+    .abrir-menu {
+        color: #1c1c1c;
+    }
+
+    .cerrar-menu {
+        color: #ececec;
+        align-self: flex-end; /* Alinea el botón cerrar a la derecha */
+    }
+
+    .navigation-menu {
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        
+        /* 1. Cambiamos a fixed y aseguramos el ancho deseado */
+        position: fixed; 
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 48%; /* Ajusta este % según qué tan ancho quieras el cuadro */
+        
+        background-color: #1c1c1c;
+        padding: 2rem 0; /* 2. Eliminamos padding lateral para que la lista toque los bordes */
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .60);
+        z-index: 2000;
+        color: #fff;
+    }
+
+    .navigation-menu.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .list-menu {
+        display: flex;
+        flex-direction: column;
+        width: 100%;       /* 3. Ahora sí toma el 100% del panel */
+        padding: 0;        /* Eliminamos padding de lista por defecto */
+        /* 4. Aquí defines el pequeño GAP entre elementos */
+        list-style: none;
+        margin-top: 15px;
+    }
+
+    .list-menu li {
+        width: 100%;
+        margin-top: 15px;       /* Asegura que el item ocupe todo el ancho */
+    }
+
+    .menu-link {
+        display: block;    /* 5. Hace que todo el ancho sea clicable */
+        width: 100%;
+        color: #ffffff;
+        padding: 1rem 2rem; /* Espaciado interno para el texto */
+        text-align: left;   /* Alineación a la izquierda */
+        font-size: 1.1rem;
+        transition: background 0.2s;
+        text-align: center;
+        height: 60px;
+    }
+
+    /* Efecto visual al pasar el mouse o tocar */
+    .list-menu a:hover {
+        background-color: #333; 
+        text-decoration: none;
+    }
+}
 /* Small reset to avoid unexpected spacing inside this file */
 .about-section,
 .about-section * {
