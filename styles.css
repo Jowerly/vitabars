@@ -163,26 +163,34 @@ a {
         visibility: hidden;
         display: flex;
         flex-direction: column;
-        
         /* 1. Cambiamos a fixed y aseguramos el ancho deseado */
         position: fixed; 
         top: 0;
         right: 0;
         bottom: 0;
         width: 48%; /* Ajusta este % según qué tan ancho quieras el cuadro */
-        
+        transform: translateX(100%); /* Lo saca completamente de la pantalla a la derecha */
+        transition: transform 0.5s ease-in-out;
         background-color: #1c1c1c;
         padding: 2rem 0; /* 2. Eliminamos padding lateral para que la lista toque los bordes */
         box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .60);
         z-index: 2000;
         color: #fff;
     }
+.navigation-menu.visible .menu-link {
+    animation: fadeInLinks 0.5s ease forwards;
+    opacity: 0;
+}
 
+@keyframes fadeInLinks {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
     .navigation-menu.visible {
         opacity: 1;
         visibility: visible;
+        transform: translateX(0);
     }
-
     .list-menu {
         display: flex;
         flex-direction: column;
