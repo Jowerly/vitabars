@@ -221,7 +221,7 @@ a {
     height: 400px;
     /*Altura de la sección*/
     background-size: cover;
-    background-image: url('Vitabars/imagenes/fondo.png');
+    background-image: url('./imagenes/fondo.png');
     /*Hace que la imagen de fondo cubra toda la sección*/
     background-position: center;
     /*Centra la imagen de fondo*/
